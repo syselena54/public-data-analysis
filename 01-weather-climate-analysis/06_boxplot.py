@@ -73,7 +73,8 @@ def main():
 
     # 3) 두 값을 한 리스트에 담으면 상자가 나란히, 각각 그리면 하나로 합쳐진다
     january, august = monthly[0], monthly[7]
-    plt.boxplot([january, august], labels=["1월", "8월"])
+    plt.boxplot([january, august])
+    plt.xticks([1, 2], ["1월", "8월"])   # matplotlib 3.9+ 에서 labels= 가 없어져 xticks 로 통일
     plt.title("1월과 8월 최고 기온 비교")
     plt.show()
 

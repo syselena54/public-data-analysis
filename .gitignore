@@ -1,0 +1,11 @@
+# 예제 실행용 샘플 데이터 (sample_data/make_sample_data.py 로 언제든 다시 만들 수 있음)
+01-weather-climate-analysis/seoul.csv
+02-population-demographics/age.csv
+02-population-demographics/gender.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/

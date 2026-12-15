@@ -42,6 +42,8 @@ Python으로 실제 공공데이터를 내려받아 분석하고 시각화한 �
 public-data-analysis/
 ├── README.md
 ├── requirements.txt
+├── sample_data/
+│   └── make_sample_data.py       # 예제 실행용 가상 데이터 생성기 (형식은 실제 다운로드 파일과 동일)
 ├── 01-weather-climate-analysis/
 │   ├── README.md
 │   ├── 01_read_csv.py            # CSV 읽기 / 헤더 분리
@@ -68,6 +70,8 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+### 방법 1 — 실제 공공데이터로 실행 (권장)
+
 각 프로젝트 폴더의 `README.md`에 있는 안내대로 CSV 파일을 같은 폴더에 내려받은 뒤 스크립트를 실행합니다.
 
 ```bash
@@ -78,16 +82,48 @@ python 02_find_max_temperature.py
 > 한글 그래프 제목을 쓰는 스크립트는 Windows 기준 `Malgun Gothic` 폰트를 지정합니다.
 > macOS에서는 `AppleGothic`, Linux에서는 `NanumGothic` 등 설치된 한글 폰트 이름으로 바꿔 주세요.
 
+### 방법 2 — 샘플 데이터로 바로 실행 (데이터를 받지 않아도 됨)
+
+```bash
+python sample_data/make_sample_data.py       # 두 프로젝트 폴더에 CSV 생성
+cd 02-population-demographics
+python 04_gender_pyramid.py                  # 지역 이름 입력: 신도림
+```
+
+샘플 데이터는 **컬럼 구조·인코딩(cp949)·콤마 표기가 실제 다운로드 파일과 같도록** 만들었습니다.
+(`'신도림'`, `제주특별자치도` 처럼 검색이 여러 행에 걸리는 경우까지 재현합니다.)
+값 자체는 난수로 만든 가상 데이터이므로, **분석 결과를 인용할 때는 반드시 실제 데이터로 다시 실행**하세요.
+생성된 CSV 는 `.gitignore` 로 저장소에서 제외됩니다.
+
 ## 데이터 출처
 
 - 기상자료개방포털 <https://data.kma.go.kr> — 기후통계분석 > 통계분석 > 조건별통계
 - 행정안전부 주민등록 인구통계 <https://www.mois.go.kr> — 정책자료 > 통계 > 주민등록 인구통계 > 연령별 인구현황
 - 공공데이터포털 <https://www.data.go.kr>
 
+## 실행 검증
+
+모든 스크립트(12개)를 샘플 데이터로 **실제 실행해 오류가 없음을 확인**했습니다
+(Python 3.12 · matplotlib 3.11 · NumPy 2.5).
+
+| 프로젝트 | 검증한 내용 |
+| --- | --- |
+| 01 기상청 기후분석 | CSV 읽기 → 최고 기온 탐색(2018-08-01, 39.6℃) → 선·히스토그램·상자 그림 6개 스크립트 |
+| 02 주민등록 인구통계 | 연령별 인구 101개 추출 → 꺾은선·막대·피라미드·파이·산점도 6개 스크립트 |
+
+**실행 중 고친 것**
+
+- `06_boxplot.py`: `plt.boxplot(..., labels=[...])` 는 matplotlib 3.9 에서 제거되어 `TypeError` 가 납니다.
+  버전과 무관하게 동작하도록 `plt.xticks([1, 2], ["1월", "8월"])` 로 바꿨습니다.
+- 샘플 데이터의 CSV 는 숫자에 콤마가 들어 있어(`13,010`) 그대로 쓰면 컬럼이 밀립니다.
+  실제 파일처럼 **콤마 포함 값만 따옴표로 감싸** `csv.reader` 가 한 값으로 읽도록 만들었습니다.
+  (그래서 예제 코드의 `to_int()` 처럼 콤마를 지우는 처리가 필요합니다.)
+
 ## 메모
 
 - 예제 코드는 블로그에 정리한 실습 흐름을 그대로 따르되, 오탈자와 인덱스 오류를 바로잡아 실행되도록 다듬었습니다.
-- 데이터 파일(`seoul.csv`, `age.csv`, `gender.csv`)은 용량과 배포 조건 때문에 저장소에 포함하지 않았습니다. 위 출처에서 직접 내려받아 주세요.
+- 데이터 파일(`seoul.csv`, `age.csv`, `gender.csv`)은 용량과 배포 조건 때문에 저장소에 포함하지 않았습니다.
+  위 출처에서 직접 내려받거나, `python sample_data/make_sample_data.py` 로 같은 형식의 가상 데이터를 만드세요.
 
 ---
 
