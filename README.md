@@ -36,6 +36,18 @@ Python으로 실제 공공데이터를 내려받아 분석하고 시각화한 �
 전국 읍면동의 0세~100세 이상 연령별 인구를 읽어, 특정 동네의 인구 구조를 꺾은선·막대·인구 피라미드로 그립니다.
 `'신도림' in row[0]` 같은 `in` 연산자 활용과, 같은 이름이 여러 행에 걸쳐 잡힐 때의 `break` 처리까지 다룹니다.
 
+## 결과 미리보기
+
+티스토리 원문 1·2편의 실행 화면과 결과 그래프를 각 프로젝트 폴더의 `images/` 에 옮겨 두었고,
+각 프로젝트 `README.md` 의 **원문 이미지 갤러리** 절에서 화면 설명과 함께 볼 수 있습니다.
+
+| 기상청 기후분석 | 주민등록 인구통계 |
+| --- | --- |
+| ![서울 월별 최고기온 상자그림](01-weather-climate-analysis/images/post05-13-boxplot-monthly.png) | ![도선동 지역의 남녀 성별 인구 분포](02-population-demographics/images/post06-16-dosun-pyramid.png) |
+| 월별 최고기온 상자그림 — 1월이 가장 춥고 8월이 가장 덥다 | 도선동 남녀 인구 피라미드 — 남성(왼쪽)과 여성(오른쪽)을 연령별로 비교 |
+| ![내 생일의 기온 변화 그래프](01-weather-climate-analysis/images/post04-18-birthday-graph.png) | ![제주특별자치도 지역의 성별 인구 그래프](02-population-demographics/images/post07-20-jeju-bubble-final.png) |
+| 1983년 이후 2월 14일 최고·최저기온 | 제주특별자치도 연령별 남녀 인구 — 점 크기=인구, 색=나이 |
+
 ## 폴더 구조
 
 ```
@@ -46,6 +58,7 @@ public-data-analysis/
 │   └── make_sample_data.py       # 예제 실행용 가상 데이터 생성기 (형식은 실제 다운로드 파일과 동일)
 ├── 01-weather-climate-analysis/
 │   ├── README.md
+│   ├── images/                    # 원문 1·2편 실행 화면·그래프 33장
 │   ├── 01_read_csv.py            # CSV 읽기 / 헤더 분리
 │   ├── 02_find_max_temperature.py # 최고 기온이었던 날 찾기
 │   ├── 03_plot_basics.py          # 선 그래프 기본 + 8월 데이터
@@ -54,6 +67,7 @@ public-data-analysis/
 │   └── 06_boxplot.py              # 월별·일별 상자 그림
 └── 02-population-demographics/
     ├── README.md
+    ├── images/                    # 원문 1·2편 실행 화면·그래프 36장
     ├── 01_read_age_csv.py         # 연령별 인구 CSV 읽기
     ├── 02_population_structure.py # 읍면동 인구 구조 꺾은선 그래프
     ├── 03_population_bar.py       # 막대·가로 막대 그래프

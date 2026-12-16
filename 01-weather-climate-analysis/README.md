@@ -119,6 +119,157 @@ plt.rcParams['axes.unicode_minus'] = False  # 마이너스 기호 깨짐 방지
 - 8월은 30℃ 근처에 가장 많이 몰려 있고, 40℃에 가까운 날은 거의 없음
 - 월별 상자 그림에서 1월이 가장 춥고 8월이 가장 더움. 8월 일별 상자 그림으로 "8월 초가 가장 덥다"는 것까지 확인
 
+## 원문 이미지 갤러리
+
+티스토리 원문 1·2편에 올라 있는 실행 화면과 결과 그래프 **33장**을 그대로 옮겨 `images/` 폴더에 두었습니다.
+각 이미지 아래의 **화면 설명**은 그 화면이 무엇을 보여 주는지 정리한 것입니다.
+
+### 1편 · 데이터 준비 (CSV · Jupyter Notebook)
+
+![메모장으로 연 seoul.csv](images/post04-01-csv-notepad.png)
+
+**화면 설명** — 메모장으로 연 `seoul.csv` 원본. 날짜·지점·평균기온·최저기온·최고기온 5개 열의 헤더와 1907년 10월 데이터가 보인다.
+
+![기상자료개방포털 조건별통계 조회 화면](images/post04-02-kma-query.png)
+
+**화면 설명** — 기상자료개방포털의 조건별통계 화면. 기간을 1904-01-01~2026-02-18, 지역을 '서울'로 설정해 검색한 결과다.
+
+![조건별통계 결과 표와 CSV 다운로드 버튼](images/post04-03-kma-result-csv-button.png)
+
+**화면 설명** — 조회 결과 표가 나오면 오른쪽 위의 **CSV 다운로드** 버튼을 누른다.
+
+![seoul.csv 다른 이름으로 저장 화면](images/post04-04-save-as-csv.png)
+
+**화면 설명** — 엑셀에서 불필요한 1~7행을 지우고 파일 이름 `seoul`, 형식 `CSV(쉼표로 분리)`로 저장한다.
+
+![Jupyter Notebook 실행 로그와 접속 URL](images/post04-05-jupyter-server-log.png)
+
+**화면 설명** — 작업 표시줄에서 Jupyter Notebook을 실행하면 검은 콘솔 창에 접속 URL(`http://localhost:8888/tree?token=...`)이 표시된다.
+
+![Jupyter 노트북 이름 변경 창](images/post04-06-jupyter-rename.png)
+
+**화면 설명** — 새 Python 3 노트북 이름을 `seoul_temp.ipynb`로 바꾼다. 노트북은 `seoul.csv`와 같은 폴더에 저장해야 한다.
+
+### 1편 · plt.plot() 기본 그래프
+
+![plt.plot 기본 선 그래프](images/post04-07-plot-basic.png)
+
+**화면 설명** — `plt.plot([10, 20, 30, 40])` 기본 선 그래프. y값만 주면 x축은 0, 1, 2, 3이 자동으로 붙는다.
+
+![x·y 값을 함께 준 선 그래프](images/post04-08-plot-xy.png)
+
+**화면 설명** — `plt.plot([1,2,3,4], [12,43,25,15])` — 첫 리스트가 x축, 두 번째가 y축이 된다.
+
+![title()과 label·legend()를 적용한 그래프](images/post04-09-plot-title-legend.png)
+
+**화면 설명** — `title()`로 제목을, `label`과 `legend()`로 범례(asc·desc)를 추가한 그래프.
+
+![color 속성으로 색을 지정한 그래프](images/post04-10-plot-color.png)
+
+**화면 설명** — `color='skyblue'`, `color='pink'`로 선 색을 바꾼 그래프.
+
+![linestyle 속성으로 선 모양을 바꾼 그래프](images/post04-11-plot-linestyle.png)
+
+**화면 설명** — `linestyle='--'`(파선)와 `linestyle=':'`(점선)로 선 모양을 바꾼 그래프.
+
+![marker 속성으로 점 모양을 바꾼 그래프](images/post04-12-plot-marker.png)
+
+**화면 설명** — `marker='o'`(원)와 `marker='^'`(삼각형)로 선 대신 점을 찍는 그래프.
+
+### 1편 · 서울 기온 데이터 시각화
+
+![서울 전체 기간 최고기온 선 그래프](images/post04-13-seoul-temp-all.png)
+
+**화면 설명** — `seoul.csv` 전체 기간 최고기온을 그대로 그린 그래프. 약 4만 개 값이 겹쳐 검은 띠처럼 뭉쳐 보인다.
+
+![figsize로 크기를 조절한 서울 최고기온 그래프](images/post04-14-seoul-temp-wide.png)
+
+**화면 설명** — `plt.figure(figsize=(10, 2), dpi=300)`으로 크기를 바꿔 1907년부터의 최고기온 흐름을 가로로 길게 그린 그래프.
+
+![8월 최고기온만 추출한 선 그래프](images/post04-15-seoul-august.png)
+
+**화면 설명** — `row[0].split('-')[1] == '08'`로 8월 데이터만 모아 그린 최고기온 그래프(3,500여 일). 12~38℃ 사이에 분포한다.
+
+![매년 2월 14일 최고기온 선 그래프](images/post04-16-feb14-single-line.png)
+
+**화면 설명** — 1907년 이후 매년 2월 14일의 최고기온만 모아 hotpink로 그린 그래프. 12~28℃ 사이에서 오르내린다.
+
+![매년 2월 14일 최고·최저기온 함께 그린 그래프](images/post04-17-feb14-high-low.png)
+
+**화면 설명** — 같은 2월 14일의 최고기온(hotpink)과 최저기온(skyblue)을 함께 그린 그래프.
+
+![1983년 이후 2월 14일 최고·최저기온 그래프(제목·범례)](images/post04-18-birthday-graph.png)
+
+**화면 설명** — 1983년 이후로 범위를 좁혀 최고·최저기온을 그리고 한글 제목·범례를 붙인 `내 생일의 기온 변화 그래프`.
+
+### 2편 · 히스토그램
+
+![plt.hist() 기본 히스토그램](images/post05-01-hist-basic.png)
+
+**화면 설명** — `plt.hist([1,1,2,3,4,5,6,6,7,8,10])` 기본 히스토그램 — 값이 많이 나올수록 막대가 높다.
+
+![주사위 5번 시뮬레이션 히스토그램](images/post05-02-dice-5.png)
+
+**화면 설명** — 주사위를 5번 던진 결과. 1~5까지만 나와 네모 반듯하지 않다.
+
+![주사위 100번 시뮬레이션 히스토그램](images/post05-03-dice-100.png)
+
+**화면 설명** — 주사위를 100번 던진 결과. 1~6이 대략 10~25번씩 나온다.
+
+![주사위 100만 번 시뮬레이션 히스토그램](images/post05-04-dice-1000000.png)
+
+**화면 설명** — 주사위를 100만 번 던진 결과. 1~6이 모두 16만 번 안팎으로 거의 균등해진다.
+
+![서울 전체 기간 최고기온 히스토그램](images/post05-05-seoul-hist-all-temp.png)
+
+**화면 설명** — 서울 전체 기간 최고기온을 빨간색 100구간 히스토그램으로 나타낸 것. 겨울(-10℃ 부근)과 여름(30℃ 부근)의 두 봉우리가 보인다.
+
+![8월 최고기온 히스토그램](images/post05-06-seoul-hist-august.png)
+
+**화면 설명** — 8월 최고기온만 모은 히스토그램. 30℃ 근처에 가장 많이 몰려 있다.
+
+![1월과 8월 최고기온 비교 히스토그램](images/post05-07-hist-jan-vs-aug.png)
+
+**화면 설명** — 1월(파랑)과 8월(빨강) 최고기온을 겹쳐 그린 히스토그램. 두 계절의 분포가 완전히 갈라진다.
+
+### 2편 · 상자 그림
+
+![상자그림의 구성 설명 그림](images/post05-08-boxplot-diagram.png)
+
+**화면 설명** — 상자그림 읽는 법 — 최댓값·3/4·2/4(중앙)·1/4·최솟값이 상자의 어디에 표시되는지 보여 준다.
+
+![randint로 만든 난수 상자그림](images/post05-09-boxplot-random.png)
+
+**화면 설명** — `random.randint()`로 만든 데이터를 `plt.boxplot()`으로 그린 상자그림. 가운데 주황선이 중앙값이다.
+
+![서울 전체 기간 최고기온 상자그림](images/post05-10-seoul-boxplot-all.png)
+
+**화면 설명** — 서울 전체 기간 최고기온 상자그림. 중앙값은 약 19℃, 위쪽에 40℃ 근처 이상치 동그라미가 보인다.
+
+![1월·8월 상자그림을 겹쳐 그린 그래프](images/post05-11-boxplot-jan-aug-combined.png)
+
+**화면 설명** — `plt.boxplot(aug)`와 `plt.boxplot(jan)`을 차례로 호출하면 8월(위)과 1월(아래) 상자가 같은 x=1 위치에 겹쳐 그려진다.
+
+![1월·8월 상자그림을 분리해 그린 그래프](images/post05-12-boxplot-jan-aug-separated.png)
+
+**화면 설명** — `plt.boxplot([aug, jan])`으로 두 리스트를 한 번에 넘기면 8월(1)과 1월(2) 상자가 나란히 분리되어 그려진다.
+
+![월별 최고기온 상자그림](images/post05-13-boxplot-monthly.png)
+
+**화면 설명** — 1~12월을 월별로 묶어 그린 상자그림. 1월이 가장 춥고 8월이 가장 덥다.
+
+![8월 1~31일 일별 최고기온 상자그림](images/post05-14-boxplot-august-daily.png)
+
+**화면 설명** — 8월을 날짜별(1~31일)로 나눠 그린 상자그림. 8월 초에 더위가 몰려 있다.
+
+![스타일과 상자 크기를 바꾼 일별 상자그림](images/post05-15-boxplot-august-styled.png)
+
+**화면 설명** — `ggplot` 스타일을 적용하고 상자 크기·글꼴을 키운 8월 일별 상자그림.
+
+원문: [데이터 분석 실습예제1 - 기상청 기후분석](https://syoungstory.tistory.com/4) · [다양하게 시각화하기](https://syoungstory.tistory.com/5)
+
+---
+
 ## 실행 검증
 
 이 폴더의 6개 스크립트는 샘플 데이터로 **실제 실행해 오류가 없음을 확인**했습니다
